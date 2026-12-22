@@ -26,8 +26,8 @@ jobs:
             - name: Upload Artifact
               uses: actions/upload-artifact@v7.0.0
               with:
-                name: 26.1
-                path: build/libs/*-26.1.jar
+                name: 26.4
+                path: build/libs/*-26.4.jar
             - uses: actions/upload-artifact@v7.0.0
               with:
                   name: 26.2
