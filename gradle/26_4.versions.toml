@@ -1,7 +1,8 @@
 [versions]
 
 minecraft = "26.4"
-minecraft-range = "26.4.x"
+minecraft-start = "26.4"
+minecraft-end = "26.4.1"
 fabricApi = "0.170.0+26.4.1"
 
 resourcefulConfig = "7.0.0"
