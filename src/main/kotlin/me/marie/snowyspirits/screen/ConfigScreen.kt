@@ -14,12 +14,15 @@ import me.marie.snowyspirits.SnowySpirits
 import me.marie.snowyspirits.SnowySpirits.mc
 import me.marie.snowyspirits.config.Config
 import me.marie.snowyspirits.utils.EndFlashUtil
-//~ if <= 1.21.11 'GuiGraphicsExtractor' -> 'GuiGraphics as GuiGraphicsExtractor'
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.layouts.FrameLayout
 import net.minecraft.client.gui.layouts.Layout
 import net.minecraft.client.gui.layouts.LayoutElement
-import net.minecraft.client.renderer.RenderPipelines
+/*? if < 26.4 {*/
+/*import net.minecraft.client.renderer.RenderPipelines*/
+/*? } else {*/
+import net.minecraft.client.gui.GuiPipeline
+/*? }*/
 import net.minecraft.data.AtlasIds
 import net.minecraft.gametest.framework.TestEnvironmentDefinition.Weather
 import net.minecraft.network.chat.Component
@@ -356,7 +359,7 @@ class ConfigScreen : Overlay(null) {
             moonChangerFrameHeight += 69
             moonRenderer = Widgets.renderable { graphics, context, _ ->
                 graphics.blitSprite(
-                    RenderPipelines.GUI_TEXTURED,
+                    /*? if < 26.4 {*//*RenderPipelines.GUI_TEXTURED*//*? } else {*/GuiPipeline.TEXTURED/*? }*/,
                     mc.atlasManager.getAtlasOrThrow(AtlasIds.CELESTIALS)
                         .getSprite(Identifier.withDefaultNamespace("moon/${Config.moonPhase.name.lowercase()}")),
                     context.x + (context.width - 64) / 2,
@@ -444,19 +447,19 @@ class ConfigScreen : Overlay(null) {
         }
     }
 
-    //~ if <= 1.21.11 'extractBackground' -> 'renderBackground'
     override fun extractBackground(
         graphics: GuiGraphicsExtractor,
-        mouseX: Int,
+        //? if < 26.4 {
+        /*mouseX: Int,
         mouseY: Int,
-        partialTick: Float
+        partialTick: Float,*/
+        //? }
     ) {
         val screen = screen ?: return
-        //~ if <= 1.21.11 'extractBackground' -> 'renderBackground'
-        super.extractBackground(graphics, mouseX, mouseY, partialTick)
+        super.extractBackground(graphics/*? if < 26.4 {*//*, mouseX, mouseY, partialTick*//*? }*/)
 
         graphics.blitSprite(
-            RenderPipelines.GUI_TEXTURED,
+            /*? if < 26.4 {*//*RenderPipelines.GUI_TEXTURED*//*? } else {*/GuiPipeline.TEXTURED/*? }*/,
             UIConstants.MODAL,
             screen.x - 2, screen.y - 2,
             screen.width + 4, screen.height + 4

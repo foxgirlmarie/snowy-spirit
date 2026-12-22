@@ -4,13 +4,13 @@ import earth.terrarium.olympus.client.components.base.BaseWidget
 import earth.terrarium.olympus.client.ui.UIConstants
 import earth.terrarium.olympus.client.utils.ListenableState
 import earth.terrarium.olympus.client.utils.State
-//? if <=1.21.11 {
-/*import net.minecraft.client.gui.GuiGraphics as GuiGraphicsExtractor*/
-//? } else {
 import net.minecraft.client.gui.GuiGraphicsExtractor
-//? }
 import net.minecraft.client.input.MouseButtonEvent
-import net.minecraft.client.renderer.RenderPipelines
+/*? if < 26.4 {*/
+/*import net.minecraft.client.renderer.RenderPipelines*/
+/*? } else {*/
+import net.minecraft.client.gui.GuiPipeline
+/*? }*/
 import net.minecraft.util.Util
 
 class UnlabeledSliderWidget<T: Number>(
@@ -55,14 +55,16 @@ class UnlabeledSliderWidget<T: Number>(
 
     override fun extractWidgetRenderState(
         graphics: GuiGraphicsExtractor,
-        mouseX: Int,
+        //? if < 26.4 {
+        /*mouseX: Int,
         mouseY: Int,
-        partialTick: Float
+        partialTick: Float,*/
+        //? }
     ) {
         if (!this.visible) return
 
         graphics.blitSprite(
-            RenderPipelines.GUI_OPAQUE_TEXTURED_BACKGROUND,
+            /*? if < 26.4 {*//*RenderPipelines.GUI_OPAQUE_TEXTURED_BACKGROUND*//*? } else {*/GuiPipeline.OPAQUE_TEXTURED_BACKGROUND/*? }*/,
             UIConstants.MODAL_INSET,
             this.x,
             this.y + (this.height - 6) / 2,
@@ -71,7 +73,7 @@ class UnlabeledSliderWidget<T: Number>(
         )
 
         graphics.blitSprite(
-            RenderPipelines.GUI_TEXTURED,
+            /*? if < 26.4 {*//*RenderPipelines.GUI_TEXTURED*//*? } else {*/GuiPipeline.TEXTURED/*? }*/,
             SCROLLBAR,
             this.x + sliderPosition,
             this.y,
@@ -94,7 +96,8 @@ class UnlabeledSliderWidget<T: Number>(
         mouseButtonEvent: MouseButtonEvent,
         bl: Boolean
     ): Boolean {
-        if (mouseButtonEvent.button() == 0) {
+        val leftMouse = /*? if < 26.3 {*//*0*//*? } else {*/1/*? }*/
+        if (mouseButtonEvent.button() == leftMouse) {
             isDragging = true
             setSliderPosFromEvent(mouseButtonEvent)
             return true

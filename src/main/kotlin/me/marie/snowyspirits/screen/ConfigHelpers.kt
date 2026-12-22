@@ -15,9 +15,13 @@ import me.marie.snowyspirits.SnowySpirits.mc
 import me.marie.snowyspirits.screen.widget.SliderWidget
 import me.marie.snowyspirits.screen.widget.UnlabeledSliderWidget
 import net.minecraft.client.gui.GuiGraphicsExtractor
+/*? if < 26.4 {*/
+/*import net.minecraft.client.renderer.RenderPipelines*/
+/*? } else {*/
+import net.minecraft.client.gui.GuiPipeline
+/*? }*/
 import net.minecraft.client.gui.components.AbstractWidget
 import net.minecraft.client.gui.layouts.LayoutElement
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 
@@ -140,7 +144,7 @@ fun columnWithChildren(vararg children: LayoutElement?): LinearViewLayout {
 fun <T : AbstractWidget> texture(identifier: Identifier, width: Int = 16, height: Int = 16, yOffset: Int = -1) : WidgetRenderer<T> {
     return WidgetRenderer { graphics: GuiGraphicsExtractor, context: WidgetRendererContext<T>, _: Float ->
         graphics.blit(
-            RenderPipelines.GUI_TEXTURED,
+            /*? if < 26.4 {*//*RenderPipelines.GUI_TEXTURED*//*? } else {*/GuiPipeline.TEXTURED/*? }*/,
             identifier,
             context.x + (context.width - width) / 2,
             context.y + (context.height - height) / 2 + yOffset,

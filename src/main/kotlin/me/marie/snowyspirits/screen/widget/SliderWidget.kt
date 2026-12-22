@@ -8,14 +8,14 @@ import earth.terrarium.olympus.client.utils.State
 import me.marie.snowyspirits.SnowySpirits.mc
 import me.marie.snowyspirits.utils.roundToMaxDec
 import me.marie.snowyspirits.utils.tryCoerceIn
-//? if <=1.21.11 {
-/*import net.minecraft.client.gui.GuiGraphics as GuiGraphicsExtractor*/
-//? } else {
 import net.minecraft.client.gui.GuiGraphicsExtractor
-//? }
 import net.minecraft.client.input.KeyEvent
 import net.minecraft.client.input.MouseButtonEvent
-import net.minecraft.client.renderer.RenderPipelines
+/*? if < 26.4 {*/
+/*import net.minecraft.client.renderer.RenderPipelines*/
+/*? } else {*/
+import net.minecraft.client.gui.GuiPipeline
+/*? }*/
 import net.minecraft.util.Util
 
 class SliderWidget<T: Number>(
@@ -77,16 +77,18 @@ class SliderWidget<T: Number>(
 
     override fun extractWidgetRenderState(
         graphics: GuiGraphicsExtractor,
-        mouseX: Int,
+        //? if < 26.4 {
+        /*mouseX: Int,
         mouseY: Int,
-        partialTick: Float
+        partialTick: Float,*/
+        //? }
     ) {
         if (!this.visible) return
 
         if (cacheDirty) updateStateString()
 
         graphics.blitSprite(
-            RenderPipelines.GUI_OPAQUE_TEXTURED_BACKGROUND,
+            /*? if < 26.4 {*//*RenderPipelines.GUI_OPAQUE_TEXTURED_BACKGROUND*//*? } else {*/GuiPipeline.OPAQUE_TEXTURED_BACKGROUND/*? }*/,
             UIConstants.MODAL_INSET,
             this.x + SIDE_PADDING * 2 + MAX_STRING_WIDTH,
             this.y + (this.height - 6) / 2,
@@ -95,7 +97,7 @@ class SliderWidget<T: Number>(
         )
 
         graphics.blitSprite(
-            RenderPipelines.GUI_TEXTURED,
+            /*? if < 26.4 {*//*RenderPipelines.GUI_TEXTURED*//*? } else {*/GuiPipeline.TEXTURED/*? }*/,
             SCROLLBAR,
             this.x + sliderPosition + SIDE_PADDING * 2 + MAX_STRING_WIDTH,
             this.y,
@@ -104,9 +106,9 @@ class SliderWidget<T: Number>(
         )
 
         if (!listening) {
-            if (isOverStateString(mouseX, mouseY)) {
+            if (isOverStateString(/*? if < 26.4 {*//*mouseX, mouseY*//*? } else {*/graphics.mouseX(), graphics.mouseY()/*? }*/)) {
                 graphics.blitSprite(
-                    RenderPipelines.GUI_OPAQUE_TEXTURED_BACKGROUND,
+                    /*? if < 26.4 {*//*RenderPipelines.GUI_OPAQUE_TEXTURED_BACKGROUND*//*? } else {*/GuiPipeline.OPAQUE_TEXTURED_BACKGROUND/*? }*/,
                     UIConstants.id("textbox/disabled"),
                     stateStringPosX - SIDE_PADDING,
                     stateStringPosY - 3,
@@ -115,7 +117,7 @@ class SliderWidget<T: Number>(
                 )
             } else {
                 graphics.blitSprite(
-                    RenderPipelines.GUI_OPAQUE_TEXTURED_BACKGROUND,
+                    /*? if < 26.4 {*//*RenderPipelines.GUI_OPAQUE_TEXTURED_BACKGROUND*//*? } else {*/GuiPipeline.OPAQUE_TEXTURED_BACKGROUND/*? }*/,
                     UIConstants.id("textbox/hovered"),
                     stateStringPosX - SIDE_PADDING,
                     stateStringPosY - 3,
@@ -125,7 +127,7 @@ class SliderWidget<T: Number>(
             }
         } else {
             graphics.blitSprite(
-                RenderPipelines.GUI_OPAQUE_TEXTURED_BACKGROUND,
+                /*? if < 26.4 {*//*RenderPipelines.GUI_OPAQUE_TEXTURED_BACKGROUND*//*? } else {*/GuiPipeline.OPAQUE_TEXTURED_BACKGROUND/*? }*/,
                 UIConstants.id("textbox/normal"),
                 stateStringPosX - SIDE_PADDING,
                 stateStringPosY - 3,
@@ -135,7 +137,7 @@ class SliderWidget<T: Number>(
 
             if (System.currentTimeMillis() % 1000 < 500)
                 graphics.fill(
-                    RenderPipelines.GUI,
+                    /*? if < 26.4 {*//*RenderPipelines.GUI*//*? } else {*/GuiPipeline.DEFAULT/*? }*/,
                     stateStringPosX + stateStringWidth + 1,
                     stateStringPosY,
                     stateStringPosX + stateStringWidth + 2,
